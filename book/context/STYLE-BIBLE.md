@@ -1,7 +1,7 @@
 # Style Bible
 
 How the book sounds and how it is put together. Read this in full before writing any
-chapter. It is the contract that keeps twenty chapters written in twenty sessions
+chapter. It is the contract that keeps twenty-five chapters written in twenty-five sessions
 sounding like one author.
 
 ## Voice

@@ -66,7 +66,7 @@ Atlas is the book's laboratory, not a toy. At each stage it should be the simple
 that meets the constraints known at that stage. Its current state lives in
 `ATLAS-STATE.md`, which every chapter reads before starting and updates before finishing.
 
-## Structure — twenty chapters
+## Structure — twenty-five chapters
 
 See `CHAPTER-SPECS.md` for each chapter's scope. In brief:
 
@@ -74,11 +74,27 @@ See `CHAPTER-SPECS.md` for each chapter's scope. In brief:
 4. Modeling application behavior · 5. Interaction, forms, and accessibility ·
 6. Framework execution models · 7. Asynchronous data and server state ·
 8. Persistence, realtime, offline, and collaborative state · 9. Performance engineering ·
-10. Rendering across client, server, and edge · 11. Security and trust boundaries ·
-12. Testing systems, not functions · 13. Component, API, and design-system engineering ·
-14. Build and delivery systems · 15. Frontend architecture ·
-16. Production observability and debugging · 17. Technical strategy and migration ·
-18. The global, heterogeneous web · 19. Atlas: production release · 20. Architecture defense.
+10. Beyond the DOM · 11. Rendering across client, server, and edge ·
+12. Security and trust boundaries · 13. Identity, sessions, and access ·
+14. Testing systems, not functions ·
+15. Component, API, and design-system engineering ·
+16. API design and the server boundary · 17. Build systems ·
+18. Delivery, cloud, and release · 19. Frontend architecture ·
+20. Production observability and debugging · 21. Technical strategy and migration ·
+22. The global, heterogeneous web · 23. Interfaces for non-deterministic systems ·
+24. Atlas: production release · 25. Architecture defense.
+
+**Seven parts (approved 2026-12-25).** One book, not separate volumes; chapter numbers
+run continuously across the parts: I. The Platform (1–3) · II. Applications (4–8) ·
+III. Speed and Rendering (9–11) · IV. Trust and Correctness (12–14) ·
+V. Interfaces and Delivery (15–18) · VI. Systems at Scale (19–23) ·
+VII. Atlas in Production (24–25).
+
+**Out of scope (decided 2026-12-25):** native and cross-platform application
+frameworks (React Native, Flutter, Electron, and their kin). Webviews and in-app
+browsers are in scope as environments a web page finds itself in (Chapter 22). Also out
+of scope: using language models to write or review frontend code. Building interfaces
+on top of models is in scope (Chapter 23).
 
 ## Chapter rhythm
 

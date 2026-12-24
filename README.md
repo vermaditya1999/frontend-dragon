@@ -11,6 +11,7 @@ and as a static website from one Markdown source.
 book/
   manuscript/            the book, one Markdown file per chapter (+ front matter)
   context/               everything a writing session needs instead of re-reading chapters
+    specs/               detailed chapter specs, one file per chapter
 production/
   build.py               CLI: pdf | site | lint  (--fixture for design sessions)
   fd/                    shared converter + the two targets
@@ -37,6 +38,11 @@ sudo apt install python3-pip libpango-1.0-0 libpangoft2-1.0-0 libcairo2 libgdk-p
 make setup      # pip install -r production/requirements.txt
 make fonts      # downloads Source Serif 4, Source Sans 3, JetBrains Mono into production/fonts/lib/
 ```
+
+On macOS the PDF build adds Homebrew's library directory to the lookup path itself
+(`production/fd/pdf.py`), so `make pdf` works with the system Python as well as
+Homebrew's. Exporting `DYLD_FALLBACK_LIBRARY_PATH` in the shell does not help with
+`/usr/bin/python3`, because macOS removes it before the interpreter starts.
 
 ## Commands
 
@@ -72,7 +78,7 @@ device spellings, code width limits) are in `production/DESIGN-GUIDELINES.md`.
 |---|---|
 | Front matter | drafted |
 | Chapter 1 — The Browser as a System | drafted, reviewed |
-| Chapters 2–20 | see `book/context/CHAPTER-SPECS.md` |
+| Chapters 2–25 | see `book/context/CHAPTER-SPECS.md` |
 | PDF pipeline | working |
 | Web reading surface | working (light/dark, mobile, per-chapter pages) |
 | Web interactive layer (experiments, labs, live diagrams) | planned, see `AGENTS.md` |

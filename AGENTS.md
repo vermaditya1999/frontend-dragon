@@ -15,7 +15,8 @@ Read, in this order, and nothing else unless a step below says so:
 2. `book/context/STYLE-BIBLE.md` — how it sounds and is structured (≈1,300 words)
 3. `book/context/TONE-SAMPLE.md` — calibration excerpts (≈700 words)
 4. `book/context/CHAPTER-SPECS.md` — the entry for the chapter you are writing, plus
-   any extra spec the person gives you
+   that chapter's file in `book/context/specs/` if the entry names one (read only your
+   own chapter's), plus any extra spec the person gives you
 5. `book/context/ATLAS-STATE.md` — where Atlas is now (≈700 words)
 6. `book/context/CONTINUITY.md` — promises owed to this chapter, models to reuse,
    topics deferred (≈900 words)
@@ -87,6 +88,21 @@ See `README.md`. Short version: `book/` is content, `production/` is pipeline,
   field data.
 - **Atlas decision numbering continues across chapters.** Next free number is in
   `ATLAS-STATE.md`.
+- **Twenty-five chapters, in the order listed in `BOOK-BRIEF.md`** (settled 2026-12-25).
+  Identity is its own chapter (13), split out of security. API design (16) stays directly
+  after the component chapter (15). The titles "Delivery, Cloud, and Release" and
+  "Interfaces for Non-Deterministic Systems" are final.
+- **The front matter's five kinds of claim stay five.** Chapter 22 adds its sixth
+  (an observation about one model version) inside the chapter only.
+- **Out of scope for the whole book:** native and cross-platform application
+  frameworks, and using language models to write or review frontend code.
+- **One book, in parts** (settled 2026-12-25). Chapter numbers stay continuous; the
+  chapters are grouped into named parts in the contents and on the site, and the PDF
+  may later be built whole or per part. Not separate volumes. The seven parts are
+  listed in `BOOK-BRIEF.md` and appear as `##` headings in the front matter's
+  Journey section. Showing them in the site and PDF contents is planned work.
+- **Detailed chapter specs live one per file in `book/context/specs/`.** Each ends
+  with a "Decisions" paragraph; treat those as settled for that chapter.
 
 ## Planned work (in order)
 
@@ -97,6 +113,8 @@ See `README.md`. Short version: `book/` is content, `production/` is pipeline,
 3. Two or three interactive SVG diagrams (script timeline; HTTP/1.1 vs HTTP/2 waterfall).
 4. Atlas v1 on the site, growing with the chapters.
 5. Chapter 2 (content session) — opening question: *How wide is a `<div>`?*
+6. Parts in the build (pipeline session): group chapters under the seven parts in the
+   site index, the sidebar, and the PDF contents; optionally a PDF per part.
 6. Font subsetting / WOFF2 for the site (currently ships full OTF/TTF, ~2 MB).
 
 ## Memory log
@@ -118,3 +136,9 @@ machines and sessions.
   checklist).
 - **2026-09-30 (later)** — First site review by Aditya: theme toggle was hidden on desktop (fixed: button in sidebar footer + mobile top bar); body/heading contrast too flat, especially dark (fixed: separate `--body` vs `--ink` tokens, h2 700 weight with a 2.5rem accent rule above, h3 700); anchor jumps showed the previous section (scroll-margin 4.5rem → 1.5rem desktop, 4rem mobile); cover art added to PDF and site.
 - **2026-09-30 (shell pass)** — Second review: sidebar became a Notion-style hover drawer with a pin (pushes content when pinned); outline fades when idle; mobile top bar hides on scroll-down; mobile brand weight 500; theme toggle moved to a fixed top-right control; homepage simplified to centred cover + tagline + contents on all widths. Gotcha recorded: the shell script runs in `<head>`, so `document.body` must be resolved inside DOMContentLoaded. Next: web interactive layer step 1, then Chapter 2.
+- **2026-12-25** — Structure changed at Aditya's request, in two steps the same day; the final state is twenty-four chapters. (1) Delivery, cloud, and release split out of the build chapter, which became Build Systems. (2) Three chapters added: Beyond the DOM (10), API Design and the Server Boundary (15), Interfaces for Non-Deterministic Systems (22). Old → new numbers: 1–9 unchanged; 10→11, 11→12, 12→13, 13→14, 14→16 (build) and 17 (delivery), 15→18, 16→19, 17→20, 18→21, 19→23, 20→24. Seven entries were widened instead of adding chapters: 2 (images, motion), 8 (install, push), 9 (frame budgets, experiment statistics), 11 (crawlers), 12 (privacy), 19 (analytics, experiments), 21 (phones, webviews). Native and cross-platform frameworks declared out of scope in the brief. Updated: chapter specs (Chapters 10, 15, 17, and 22 have detailed draft specs, not yet reviewed, one file each in `book/context/specs/`), book brief, style bible, continuity ledger, Atlas state, README, the front matter's journey section (four new sentences; the build chapter's sentence shortened), and forward references in Chapter 1 (numbers only). The fixture's chapter numbers are placeholder text and were left alone. Open: whether to split identity out of Chapter 12; whether the book ships in volumes.
+- **2026-12-25 (specs split, sources checked)** — At Aditya's request the four detailed draft specs moved out of `CHAPTER-SPECS.md` into `book/context/specs/NN-slug.md`, one file per chapter; `CHAPTER-SPECS.md` keeps the short entries and the Chapter 1 exemplar, and each entry names its spec file. Convention from now on: a detailed spec for a chapter goes in `specs/`, and a writing session reads only its own. The sources in all four were then checked against the primary documents (RFC Editor index and RFC texts, IETF datatracker, WHATWG and W3C specifications, MDN browser-compat-data). Every RFC number was correct. Corrections made: in Chapter 10, the decoded-image figure, WebGPU's "device loss", and a failure-story repair that no longer depends on 2D canvas loss events (Safari does not ship them); in Chapter 22, the split-character claim narrowed to a two-byte character. Each spec now ends its sources with a "Verified and not verified" paragraph; what remains unverified is engine, vendor, and model-provider behavior, which needs device tests or dated documentation at writing time.
+- **2026-12-25 (open questions settled)** — Aditya answered the thirteen open questions in the four detailed specs, taking the drafted position on every one; each spec's "Open questions" paragraph is now a "Decisions" paragraph. Chapter 10: media stays a section, the GPU gets a model and one example, text editing on a drawn surface stays an exercise. Chapter 15: stays at position 15, graph queries get a comparison only, webhooks and customers' integrations stay a variable. Chapter 17: title kept, signed upload URLs and dangling DNS taught there, cost and geography a short section. Chapter 22: title kept, the sixth kind of claim lives in the chapter only, agent interfaces get a few paragraphs, and models that write code are out of scope for the book (added to the brief). The specs are still drafts: the questions are settled, a full read by Aditya is not done. Still open: whether identity splits out of Chapter 12, and whether the book ships in volumes.
+- **2026-12-25 (identity split, parts)** — Two structural questions settled by Aditya. (1) Identity is split out of the security chapter as a new Chapter 13, Identity, Sessions, and Access (opening question: *Are you still signed in?*); the book has twenty-five chapters. Old → new numbers for this step: 1–12 unchanged; 13→14, 14→15, 15→16, 16→17, 17→18, 18→19, 19→20, 20→21, 21→22, 22→23, 23→24, 24→25. Earlier log entries keep the numbers that were current when they were written. The spec files were renamed to match (`16-api-design…`, `18-delivery…`, `23-interfaces…`). Chapter 12 keeps origins, isolation, CSP, CORS, the classic attacks, third-party code, and privacy; tokens, sessions, authorization, and tenant isolation moved to 13, and the boundary tables in the specs for 16 and 18 point there. The front matter gained one sentence for the new chapter and lost three words from Chapter 12's; Chapter 1's four later forward references changed number only. Chapter 13 has a short entry and no detailed spec; its entry is unverified against the OAuth, OpenID Connect, and WebAuthn specifications. (2) The book ships as one book in parts, not volumes. Proposed grouping, awaiting approval: I The Platform (1–3); II Applications (4–8); III Speed and Rendering (9–11); IV Trust and Correctness (12–14); V Interfaces and Delivery (15–18); VI Systems at Scale (19–23); VII Atlas in Production (24–25).
+- **2026-12-25 (parts approved)** — Aditya approved the seven parts as proposed: I The Platform (1–3); II Applications (4–8); III Speed and Rendering (9–11); IV Trust and Correctness (12–14); V Interfaces and Delivery (15–18); VI Systems at Scale (19–23); VII Atlas in Production (24–25). Recorded in `BOOK-BRIEF.md` and `CHAPTER-SPECS.md`. In the front matter's Journey section, seven `## Part …` headings were inserted at existing paragraph breaks and one sentence was added to the opening paragraph; no existing sentence was changed. The build does not yet group chapters by part (added to planned work as item 6).
+- **2026-12-25 (PDF build fixed)** — `make pdf` failed on Aditya's Mac with `OSError: cannot load library 'libgobject-2.0-0'`: WeasyPrint under the system Python (3.9, `/usr/bin/python3`) could not find Homebrew's Pango, and macOS strips `DYLD_*` variables exported in the shell before that interpreter starts. Fix: `production/fd/pdf.py` now adds `/opt/homebrew/lib` and `/usr/local/lib` to `DYLD_FALLBACK_LIBRARY_PATH` inside the process before importing WeasyPrint (`_expose_homebrew_libs`). `make lint`, `make site`, `make pdf`, and both fixture builds pass; the PDF is 76 pages. Gotcha: `make fixture-site` writes into `out/site/` without clearing it, so rebuild the real site afterwards and delete `out/site/01-fixture.html`.

@@ -51,9 +51,9 @@ Numbering continues across chapters. Format: number, title, why, known weakness,
 1. **Client-side rendering with a static HTML shell from a CDN.** Simplicity of deployment;
    one route and one API call do not justify a rendering server. Structural cost: interface
    appears only after bundle transfer + execution. *Revisit when routes multiply or an
-   anonymous must-render-instantly route appears (Chapter 10).*
+   anonymous must-render-instantly route appears (Chapter 11).*
 2. **Content-hashed immutable assets; `no-cache` HTML shell.** Weakness: every deploy
-   cold-starts every CDN edge for the new hashes. *Revisit: deploy warming, Chapter 14.*
+   cold-starts every CDN edge for the new hashes. *Revisit: deploy warming, Chapter 18.*
 3. **Initial API request preloaded from the HTML.** Removed the API from the critical
    path with one line. Weakness: duplicates knowledge of the route's data dependency between
    shell and app; will drift. *Revisit: Chapter 7.*
@@ -69,11 +69,11 @@ Numbering continues across chapters. Format: number, title, why, known weakness,
 - One user edits an incident at a time. (Ch. 7/8)
 - The user is online. (Ch. 8)
 - The browser is a recent Chrome on a laptop; the network is fast. (Partly broken in Ch. 1;
-  device/browser diversity in Ch. 18)
-- Every user may see every incident; there is one tenant. (Ch. 11)
+  device/browser diversity in Ch. 22)
+- Every user may see every incident; there is one tenant. (Ch. 13)
 - The list is small enough to render in full. (Ch. 2/9)
-- The deploy reaches everyone at once. (Ch. 14/17)
-- Everyone reads English, left to right. (Ch. 18)
+- The deploy reaches everyone at once. (Ch. 18/21)
+- Everyone reads English, left to right. (Ch. 22)
 - The click handler is attached by the time the user can see the button. (Ch. 3/5/9)
 
 ## Incidents in Atlas's history
@@ -87,4 +87,4 @@ Numbering continues across chapters. Format: number, title, why, known weakness,
 - Bundle still ~190 KB on the critical path; 2,000 ms target not yet met.
 - "Option C" (stream the shell before data) noted as the likely next architecture when
   a public status page arrives.
-- Deploy warming of CDN edges not addressed.
+- Deploy warming of CDN edges not addressed. (Ch. 18)
