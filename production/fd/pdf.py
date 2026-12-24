@@ -1,5 +1,5 @@
 """PDF target: one paged HTML document → WeasyPrint."""
-import html, os
+import html, os, sys
 from .convert import BOOK
 
 def _cover():
@@ -50,6 +50,25 @@ def _chapter(c):
             f'{opener}<div class="body">{c["html"]}</div></div>')
 
 
+def _expose_homebrew_libs():
+    """Let WeasyPrint find Pango and friends installed by Homebrew on macOS.
+
+    The system Python does not search Homebrew's lib directory, and macOS strips
+    DYLD_* variables set in the shell before /usr/bin/python3 starts, so exporting
+    the variable in a Makefile or a terminal has no effect there. Setting it inside
+    the process works, because the library lookup WeasyPrint falls back to reads it
+    at call time. Harmless on other platforms and when the libraries load anyway.
+    """
+    if sys.platform != "darwin":
+        return
+    current = os.environ.get("DYLD_FALLBACK_LIBRARY_PATH", "")
+    have = [d for d in current.split(":") if d]
+    extra = [d for d in ("/opt/homebrew/lib", "/usr/local/lib")
+             if os.path.isdir(d) and d not in have]
+    if extra:
+        os.environ["DYLD_FALLBACK_LIBRARY_PATH"] = ":".join(have + extra)
+
+
 def build_pdf(parts, chapters, prod_dir, out_dir, name="Frontend-Dragon", html_only=False):
     os.makedirs(out_dir, exist_ok=True)
     fm = '<div class="frontmatter">' + "".join(f"<section>{p['html']}</section>" for p in parts) + "</div>"
@@ -67,6 +86,7 @@ def build_pdf(parts, chapters, prod_dir, out_dir, name="Frontend-Dragon", html_o
     print("wrote", html_path)
     if html_only:
         return html_path
+    _expose_homebrew_libs()
     from weasyprint import HTML
     pdf_path = os.path.join(out_dir, f"{name}.pdf")
     HTML(html_path, base_url=prod_dir).write_pdf(pdf_path)
