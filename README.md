@@ -20,6 +20,7 @@ production/
   fixture/               a 1,500-word manuscript that exercises every device
   fetch-fonts.sh         downloads the three typefaces (not committed)
   DESIGN-GUIDELINES.md   manuscript conventions + design rationale for both targets
+.github/workflows/       pages.yml builds the site and publishes it to GitHub Pages
 AGENTS.md                instructions and memory for AI agents working on this repo
 Makefile                 the commands below
 ```
@@ -58,6 +59,13 @@ Homebrew's. Exporting `DYLD_FALLBACK_LIBRARY_PATH` in the shell does not help wi
 
 Everything under `out/` and the downloaded fonts are git-ignored. The site is plain
 static files: copy `out/site/` to any static host.
+
+## Publishing
+
+The site is published with GitHub Pages at
+<https://vermaditya1999.github.io/frontend-dragon/>. `.github/workflows/pages.yml` runs
+`make lint` and `make site` on every push to `main` and deploys `out/site/`. Pull
+requests run the same build as a check without deploying. The PDF is not published.
 
 ## Working on the book
 

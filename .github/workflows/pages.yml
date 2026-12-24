@@ -1,0 +1,73 @@
+# Builds the static site from book/manuscript and publishes it to GitHub Pages.
+# Pull requests run the build as a check; only pushes to main (or a manual run on
+# main) deploy. Pages must be set to "GitHub Actions" in the repository settings.
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: production/requirements.txt
+
+      - name: Install Python dependencies
+        run: make setup
+
+      - name: Restore fonts
+        id: fonts
+        uses: actions/cache@v6
+        with:
+          path: production/fonts/lib
+          key: fonts-${{ hashFiles('production/fetch-fonts.sh') }}
+
+      - name: Download fonts
+        if: steps.fonts.outputs.cache-hit != 'true'
+        run: make fonts
+
+      - name: Lint the manuscript
+        run: make lint
+
+      - name: Build the site
+        run: make site
+
+      - name: Check the build output
+        run: |
+          test -f out/site/index.html
+          test -n "$(ls out/site/fonts)"
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out/site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
