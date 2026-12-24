@@ -6,6 +6,14 @@ honours the book it belongs to without loading the earlier prose.
 
 *Last updated after: Chapter 1.*
 
+*Renumbered 2026-12-25:* the book now has twenty-five chapters. Delivery was split out
+of the build chapter (now 17, Build Systems, and 18, Delivery, Cloud, and Release),
+identity was split out of the security chapter (now 12, Security and Trust Boundaries,
+and 13, Identity, Sessions, and Access), and three chapters were added: 10, Beyond the
+DOM; 16, API Design and the Server Boundary; 23, Interfaces for Non-Deterministic
+Systems. The table below, the front matter, and Chapter 1's forward references use the
+new numbers; the old-to-new mappings are in the `AGENTS.md` memory log.
+
 ## Models and vocabulary already established (reuse; do not re-derive)
 
 - **The five operations:** Predict, Explain, Break, Measure, Design. (Front matter)
@@ -50,15 +58,16 @@ in the decision section) · service worker (as a complication to navigation only
 | Ch. 1 close | Opening question "How wide is a `<div>`?"; deep treatment of layout, formatting contexts, fonts and `font-display`, layout shift, `contain` / `content-visibility`, layer heuristics, compositor-driven scrolling | Ch. 2 |
 | Ch. 1 | The event loop, rendering opportunity, "single-threaded is incomplete", workers | Ch. 3 |
 | Ch. 1 | Event dispatch, default actions, forms, focus in depth | Ch. 5 |
-| Ch. 1 | Modules, module graphs, CORS fetching of modules, bundling; deploy warming of CDN edges (Decision 2) | Ch. 14 |
+| Ch. 1 | Modules, module graphs, CORS fetching of modules, bundling | Ch. 17 |
+| Ch. 1 | Deploy warming of CDN edges (Decision 2) | Ch. 18 |
 | Ch. 1 | Caching as consistency ("is this consistent with what the user just did"); redesign of data fetching; Decisions 3 and 6 revisited | Ch. 7 |
 | Ch. 1 | Service workers, Cache Storage, offline architecture | Ch. 8 |
 | Ch. 1 | Rigorous measurement: Performance Timeline APIs in detail, INP, percentiles, "measure ten thousand loads and believe the result" | Ch. 9 |
-| Ch. 1 | Where computation should happen; SSR/streaming/hydration; Decision 1 revisited when routes multiply and a public status page appears; check the "What Would Change Your Mind" list against reality | Ch. 10 |
-| Ch. 1 | Certificates, `Sec-Fetch-*`, sandboxing and site isolation as threat model, third-party script trust | Ch. 11 |
-| Ch. 1 | Collecting timing data from real users | Ch. 16 |
-| Ch. 1 | Atlas's informal decisions become proper decision records | Ch. 17 |
-| Ch. 1 | Device and browser diversity, constrained hardware, bad networks | Ch. 18 |
+| Ch. 1 | Where computation should happen; SSR/streaming/hydration; Decision 1 revisited when routes multiply and a public status page appears; check the "What Would Change Your Mind" list against reality | Ch. 11 |
+| Ch. 1 | Certificates, `Sec-Fetch-*`, sandboxing and site isolation as threat model, third-party script trust | Ch. 12 |
+| Ch. 1 | Collecting timing data from real users | Ch. 20 |
+| Ch. 1 | Atlas's informal decisions become proper decision records | Ch. 21 |
+| Ch. 1 | Device and browser diversity, constrained hardware, bad networks | Ch. 22 |
 
 ## Deliberately deferred (do not steal)
 

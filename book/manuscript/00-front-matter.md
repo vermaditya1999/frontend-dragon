@@ -102,11 +102,15 @@ If there is a single practice to take from this section, it is this. When someth
 
 ---
 
-# The Journey: Twenty Chapters
+# The Journey: Twenty-Five Chapters
 
-This is not a table of contents. It is a map of where the book goes and why the territory is arranged this way.
+This is not a table of contents. It is a map of where the book goes and why the territory is arranged this way. The twenty-five chapters fall into seven parts.
+
+## Part I: The Platform
 
 The first three chapters build the foundation, and they are the ones we would ask you not to skip. **Chapter 1, The Browser as a System**, begins with a question every engineer thinks they can answer, what happens when you press Enter after typing a URL, and spends a long time showing why the familiar answer is useful and deeply incomplete. By the end you should hold a single coherent model connecting names, connections, protocols, processes, parsing, scripting, styling, rendering, and input, with the dependencies between them made explicit. Everything else in the book stands on this. **Chapter 2, Layout, Typography, and Pixels**, goes beneath CSS to the layout engine: how sizes are actually determined, why some layouts are cheap and some are catastrophically expensive, and what it means to design for content whose dimensions you cannot know in advance. **Chapter 3, JavaScript over Time**, is about the language as a runtime rather than a syntax: execution contexts, identity, closures, the event loop in its full and slightly alarming detail, memory, garbage collection, leaks, and workers, along with an argument that "JavaScript is single-threaded" is a sentence that hides more than it reveals.
+
+## Part II: Applications
 
 The next two chapters are about modeling. **Chapter 4, Modeling Application Behavior**, treats state as a design problem: invariants, algebraic types, state machines, and the craft of making invalid states unrepresentable. **Chapter 5, Interaction, Forms, and Accessibility**, follows a user's intent from a keypress through event dispatch to a change on screen, with assistive technology treated as a first-class client rather than an afterthought.
 
@@ -114,17 +118,31 @@ The next two chapters are about modeling. **Chapter 4, Modeling Application Beha
 
 Chapters 7 and 8 are about data that lives elsewhere. **Chapter 7, Asynchronous Data and Server State**, is about the peculiar difficulties of holding a copy of something you do not own: races, cancellation, deduplication, cache identity, freshness, and what the popular server-state libraries are fundamentally solving. **Chapter 8, Persistence, Realtime, Offline, and Collaborative State**, extends this to storage, service workers, sockets, reconnection, idempotency, ordering, and the conflict-resolution ideas that let multiple people edit the same thing.
 
-**Chapter 9, Performance Engineering**, is where the measurement habit becomes rigorous: workload models, waterfalls, main-thread contention, latency distributions, percentiles, and the statistics you need to avoid fooling yourself. **Chapter 10, Rendering across Client, Server, and Edge**, asks where computation should happen and treats server rendering, streaming, hydration, islands, resumability, and server components as points in a design space rather than as fashions.
+## Part III: Speed and Rendering
 
-**Chapter 11, Security and Trust Boundaries**, builds the frontend threat model from origins outward: isolation, CSP, CORS, the classic attacks, sessions, tokens, tenant isolation, and the uncomfortable topic of third-party code. **Chapter 12, Testing Systems, Not Functions**, argues that most frontend testing tests the wrong thing, and shows what it looks like to test behavior under time, concurrency, and failure.
+**Chapter 9, Performance Engineering**, is where the measurement habit becomes rigorous: workload models, waterfalls, main-thread contention, latency distributions, percentiles, and the statistics you need to avoid fooling yourself. **Chapter 10, Beyond the DOM**, asks what the element tree has been giving you for free and what it has been charging for it, then follows the interfaces that leave it for canvas, the GPU, WebAssembly, and media pipelines, to see what has to be rebuilt on the other side. **Chapter 11, Rendering across Client, Server, and Edge**, asks where computation should happen and treats server rendering, streaming, hydration, islands, resumability, and server components as points in a design space rather than as fashions.
 
-**Chapter 13, Component, API, and Design-System Engineering**, is about interfaces used by many engineers: contracts, composition, compatibility, versioning, and the slow work of evolving something that other people depend on. **Chapter 14, Build and Delivery Systems**, goes into the machinery between source and browser: modules, resolution, bundlers, splitting, source maps, reproducibility, hashing, and why deployment correctness is harder than it looks.
+## Part IV: Trust and Correctness
 
-**Chapter 15, Frontend Architecture**, is about boundaries and change: coupling, ownership, monorepos, microfrontends, and the recognition that architecture is largely the management of future change under organizational constraints. **Chapter 16, Production Observability and Debugging**, teaches inference from incomplete evidence: logs, traces, metrics, session reconstruction, correlation, and incident response as a discipline. **Chapter 17, Technical Strategy and Migration**, covers decision records, cost models, strangler patterns, flags, rollout, rollback, and the underappreciated skill of deciding not to migrate.
+**Chapter 12, Security and Trust Boundaries**, builds the frontend threat model from origins outward: isolation, CSP, CORS, the classic attacks, and the uncomfortable topic of third-party code. **Chapter 13, Identity, Sessions, and Access**, asks what it means to be signed in: how a session is established, where its credentials live, how it expires and is renewed across tabs and devices, and how the interface learns what its user is allowed to do. **Chapter 14, Testing Systems, Not Functions**, argues that most frontend testing tests the wrong thing, and shows what it looks like to test behavior under time, concurrency, and failure.
 
-**Chapter 18, The Global, Heterogeneous Web**, is about everyone who is not you: scripts and locales, time and money, input methods, bidirectional text, slow devices, bad networks, and the ethic of progressive enhancement.
+## Part V: Interfaces and Delivery
 
-The final two chapters bring Atlas, the application that has grown throughout the book, to production. **Chapter 19, Atlas: Production Release**, is a sequence of reviews of the kind a serious system undergoes before launch. **Chapter 20, Architecture Defense**, puts you in front of a demanding review board and asks you to justify what you built, present evidence, acknowledge what the evidence cannot establish, respond to competing proposals, and rehearse both the rollout and the incident you hope never happens.
+**Chapter 15, Component, API, and Design-System Engineering**, is about interfaces used by many engineers: contracts, composition, compatibility, versioning, and the slow work of evolving something that other people depend on. **Chapter 16, API Design and the Server Boundary**, carries the same questions across the network, to the interface between the frontend and everything behind it: what a response promises, how a list is paged while it is changing, how an error differs from a partial success, and how a contract evolves when its clients cannot all be updated at once.
+
+**Chapter 17, Build Systems**, goes into the machinery between source and artifact: modules, resolution, bundlers, splitting, source maps, reproducibility, and hashing. **Chapter 18, Delivery, Cloud, and Release**, follows the artifact the rest of the way, through shared caches, the machines that answer a request and the layers in front of them, pipelines, canaries, and rollbacks, to the discovery that a deploy is not an instant and that several versions of your application are in production at once.
+
+## Part VI: Systems at Scale
+
+**Chapter 19, Frontend Architecture**, is about boundaries and change: coupling, ownership, monorepos, microfrontends, and the recognition that architecture is largely the management of future change under organizational constraints. **Chapter 20, Production Observability and Debugging**, teaches inference from incomplete evidence: logs, traces, metrics, session reconstruction, correlation, and incident response as a discipline. **Chapter 21, Technical Strategy and Migration**, covers decision records, cost models, strangler patterns, flags, rollout, rollback, and the underappreciated skill of deciding not to migrate.
+
+**Chapter 22, The Global, Heterogeneous Web**, is about everyone who is not you: scripts and locales, time and money, input methods, bidirectional text, slow devices, bad networks, and the ethic of progressive enhancement.
+
+**Chapter 23, Interfaces for Non-Deterministic Systems**, is about building on a backend that is slow, streams its answer, and is sometimes wrong. Language models are the occasion; the subject is what happens to streaming, trust, testing, and cost when the same request no longer gives the same response.
+
+## Part VII: Atlas in Production
+
+The final two chapters bring Atlas, the application that has grown throughout the book, to production. **Chapter 24, Atlas: Production Release**, is a sequence of reviews of the kind a serious system undergoes before launch. **Chapter 25, Architecture Defense**, puts you in front of a demanding review board and asks you to justify what you built, present evidence, acknowledge what the evidence cannot establish, respond to competing proposals, and rehearse both the rollout and the incident you hope never happens.
 
 ---
 
