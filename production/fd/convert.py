@@ -19,7 +19,44 @@ BOOK = {
                 "from first principles, investigate failures from evidence, and defend consequential decisions."),
     "edition": "Draft manuscript · Part One: The Platform",
     "year": "2026",
+    # The book's parts as (numeral, title, first chapter, last chapter). The same list is
+    # in book/context/BOOK-BRIEF.md and in the front matter's Journey section; change all
+    # three together.
+    "parts": [
+        ("I", "The Platform", 1, 3),
+        ("II", "Applications", 4, 8),
+        ("III", "Speed and Rendering", 9, 11),
+        ("IV", "Trust and Correctness", 12, 14),
+        ("V", "Interfaces and Delivery", 15, 18),
+        ("VI", "Systems at Scale", 19, 23),
+        ("VII", "Atlas in Production", 24, 25),
+    ],
 }
+
+
+def part_label(part):
+    return f"Part {part[0]} · {part[1]}"
+
+
+def group_by_part(chapters):
+    """Group chapters under the book's parts, keeping book order.
+
+    Returns [(part, [chapter, ...]), ...] where part is an entry of BOOK["parts"], or
+    None for chapters whose number falls in no part. A part with no chapters written
+    yet does not appear.
+    """
+    groups = []
+    for c in chapters:
+        try:
+            n = int(c["num"])
+        except (TypeError, ValueError):
+            n = None
+        part = next((p for p in BOOK["parts"] if n is not None and p[2] <= n <= p[3]), None)
+        if groups and groups[-1][0] is part:
+            groups[-1][1].append(c)
+        else:
+            groups.append((part, [c]))
+    return groups
 
 # ----------------------------------------------------------------------------
 # Markdown → HTML

@@ -141,6 +141,15 @@ bottom in the serif. Front matter uses lowercase roman folios; Arabic numbering 
 (front-matter parts, then each chapter with its `##` sections; page numbers via
 `target-counter`), then each front-matter part starting on a new page.
 
+**Book parts.** The seven parts of the book are data, not manuscript markup:
+`BOOK["parts"]` in `fd/convert.py` maps chapter-number ranges to part titles, and
+`group_by_part()` groups whatever chapters exist. Both targets show a part as a small
+uppercase, letterspaced, muted label (`PART I · THE PLATFORM`) above its chapters: in
+the PDF Contents, in the site index, and in the sidebar. It is a label, not a heading
+with a rule, and it does not use the accent. A part with no chapters written yet is not
+shown. There are no part divider pages in the PDF body. Naming caution: in the code,
+`parts` means the front-matter sections; the book's parts are always `BOOK["parts"]`.
+
 **Restraint rules.** One accent colour. No icons (a flask glyph on experiment headings was
 tried and removed). No boxed "key takeaway" panels. No zebra tables. The assumption callout
 is the only tinted box in body text; keep it that way so it retains its signal value.
@@ -157,6 +166,8 @@ is the only tinted box in body text; keep it that way so it retains its signal v
 5. If a `##` title is too long for the running head, shorten the title (the running head
    is `string-set` from the heading and cannot be overridden separately).
 6. Update `BOOK["edition"]` in `fd/convert.py` when the part/draft label changes.
+7. If the book's structure changed, update the chapter ranges in `BOOK["parts"]`
+   together with `book/context/BOOK-BRIEF.md` and the front matter's Journey section.
 
 ## 5. Known limitations
 
@@ -190,7 +201,7 @@ drawer overlays with a scrim and the pin is hidden.
 
 **Index.** Centred cover art (≤ 20 rem wide), edition line, tagline, a single "Start
 reading" link, then a one-column contents list: front-matter parts, then chapters as
-number + title + opening question. Same layout at every width; simplicity is the point.
+number + title + opening question, grouped under part labels. Same layout at every width; simplicity is the point.
 
 **Pages.** `index.html` (cover block + full contents with each chapter's question and
 sections), one page per front-matter part (`fm-<slug>.html`), one page per chapter

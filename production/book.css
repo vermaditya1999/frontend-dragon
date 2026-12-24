@@ -97,7 +97,9 @@ h2 + p, h3 + p, h4 + p { page-break-before: avoid; }
 .toc a::after { content: leader(" . ") target-counter(attr(href), page); }
 .toc .fm a::after { content: leader(" . ") target-counter(attr(href), page, lower-roman); }
 .toc .fm a { font-family: "Book Serif"; font-size: 10.5pt; padding: 0.18em 0; }
+.toc .part { font-family: "Book Sans"; font-weight: 600; font-size: 8pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-top: 2.2em; break-after: avoid; }
 .toc .ch { margin-top: 1.1em; }
+.toc .part + .ch { margin-top: 0.5em; }
 .toc .ch > a { font-family: "Book Sans"; font-weight: 600; font-size: 11.5pt; padding: 0.25em 0 0.15em 0; }
 .toc .ch > a .num { color: var(--accent); display: inline-block; width: 1.2em; }
 .toc .ch ol { margin-left: 1.2em; }

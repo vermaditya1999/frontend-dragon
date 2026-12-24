@@ -140,6 +140,7 @@ h2 + h3 { margin-top: 1.2rem; }
 .contents ul { list-style: none; margin: 0 0 1.5rem 0; padding: 0; }
 .contents ul.fm li { padding: 0.25rem 0; }
 .contents ul.fm a { color: var(--ink-soft); }
+.contents h3.part { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 2.2rem 0 0.7rem 0; }
 .contents li.ch { margin: 0; border-top: 1px solid var(--rule-soft); }
 .contents li.ch a { display: grid; grid-template-columns: 2rem 1fr; column-gap: 0.4rem; padding: 0.9rem 0; color: var(--ink); }
 .contents li.ch a:hover { text-decoration: none; }

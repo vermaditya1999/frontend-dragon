@@ -100,7 +100,8 @@ See `README.md`. Short version: `book/` is content, `production/` is pipeline,
   chapters are grouped into named parts in the contents and on the site, and the PDF
   may later be built whole or per part. Not separate volumes. The seven parts are
   listed in `BOOK-BRIEF.md` and appear as `##` headings in the front matter's
-  Journey section. Showing them in the site and PDF contents is planned work.
+  Journey section. The build groups chapters under them from `BOOK["parts"]` in
+  `production/fd/convert.py`; a structure change must update all three places.
 - **Detailed chapter specs live one per file in `book/context/specs/`.** Each ends
   with a "Decisions" paragraph; treat those as settled for that chapter.
 
@@ -113,8 +114,8 @@ See `README.md`. Short version: `book/` is content, `production/` is pipeline,
 3. Two or three interactive SVG diagrams (script timeline; HTTP/1.1 vs HTTP/2 waterfall).
 4. Atlas v1 on the site, growing with the chapters.
 5. Chapter 2 (content session) — opening question: *How wide is a `<div>`?*
-6. Parts in the build (pipeline session): group chapters under the seven parts in the
-   site index, the sidebar, and the PDF contents; optionally a PDF per part.
+6. Optional, not started: a separate PDF per part. (Grouping chapters under the parts in
+   the site index, the sidebar, and the PDF contents was done on 2026-12-25.)
 6. Font subsetting / WOFF2 for the site (currently ships full OTF/TTF, ~2 MB).
 
 ## Memory log
@@ -143,3 +144,4 @@ machines and sessions.
 - **2026-12-25 (parts approved)** — Aditya approved the seven parts as proposed: I The Platform (1–3); II Applications (4–8); III Speed and Rendering (9–11); IV Trust and Correctness (12–14); V Interfaces and Delivery (15–18); VI Systems at Scale (19–23); VII Atlas in Production (24–25). Recorded in `BOOK-BRIEF.md` and `CHAPTER-SPECS.md`. In the front matter's Journey section, seven `## Part …` headings were inserted at existing paragraph breaks and one sentence was added to the opening paragraph; no existing sentence was changed. The build does not yet group chapters by part (added to planned work as item 6).
 - **2026-12-25 (PDF build fixed)** — `make pdf` failed on Aditya's Mac with `OSError: cannot load library 'libgobject-2.0-0'`: WeasyPrint under the system Python (3.9, `/usr/bin/python3`) could not find Homebrew's Pango, and macOS strips `DYLD_*` variables exported in the shell before that interpreter starts. Fix: `production/fd/pdf.py` now adds `/opt/homebrew/lib` and `/usr/local/lib` to `DYLD_FALLBACK_LIBRARY_PATH` inside the process before importing WeasyPrint (`_expose_homebrew_libs`). `make lint`, `make site`, `make pdf`, and both fixture builds pass; the PDF is 76 pages. Gotcha: `make fixture-site` writes into `out/site/` without clearing it, so rebuild the real site afterwards and delete `out/site/01-fixture.html`.
 - **2026-12-25 (site publishing)** — At Aditya's request the site is published with GitHub Pages from a workflow, `.github/workflows/pages.yml`: on every push to `main` it installs the Python requirements, downloads the fonts (cached on the hash of `fetch-fonts.sh`), runs `make lint` and `make site`, and deploys `out/site/`. Pull requests run the build as a check and do not deploy. Public address: https://vermaditya1999.github.io/frontend-dragon/. The site uses only relative links, so it works under the `/frontend-dragon/` path; keep it that way. A lint failure now blocks publishing. The PDF is not built or published by the workflow.
+- **2026-12-25 (parts in the build)** — Pipeline change at Aditya's request: chapters are grouped under the book's parts in the site index, the sidebar, and the PDF contents. The parts are data (`BOOK["parts"]` in `fd/convert.py`, chapter-number ranges), not a manuscript convention, so nothing in `book/` changed and the fixture needs no new marker. Label style: small uppercase letterspaced muted sans, no accent, no rule. Parts with no chapters yet are hidden, so today only Part I shows. Checked with a throwaway six-chapter manuscript spanning five parts (site at desktop dark and phone light, PDF contents), then with the fixture and the real manuscript. No part divider pages in the PDF body and no per-part PDFs.

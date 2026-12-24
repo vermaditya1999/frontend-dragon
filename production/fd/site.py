@@ -9,7 +9,7 @@ Shell behaviour (all in the inline script below, no dependencies):
   - theme toggle lives in the fixed top-right control on every width
 """
 import html, os, shutil
-from .convert import BOOK
+from .convert import BOOK, group_by_part, part_label
 
 ICON_MENU = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>'
 ICON_THEME = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M10 3.5v13A6.5 6.5 0 0 0 10 3.5z" fill="currentColor"/></svg>'
@@ -103,10 +103,11 @@ def _sidebar(parts, chapters, current):
              '<li class="group">Front matter</li>']
     for p in parts:
         items.append(f'<li class="{"active" if current == p["id"] else ""}"><a href="{p["id"]}.html">{p["title"]}</a></li>')
-    items.append('<li class="group">Chapters</li>')
-    for c in chapters:
-        items.append(f'<li class="{"active" if current == c["slug"] else ""}"><a href="{c["slug"]}.html">'
-                     f'<span class="num">{c["num"]}</span>{html.escape(c["title"])}</a></li>')
+    for part, chs in group_by_part(chapters):
+        items.append(f'<li class="group">{part_label(part) if part else "Chapters"}</li>')
+        for c in chs:
+            items.append(f'<li class="{"active" if current == c["slug"] else ""}"><a href="{c["slug"]}.html">'
+                         f'<span class="num">{c["num"]}</span>{html.escape(c["title"])}</a></li>')
     return (f'<nav class="sidebar" aria-label="Book contents">'
             f'<div class="brand"><a href="index.html"><img class="thumb" src="assets/cover-512.jpg" alt="">'
             f'<span><span class="t">{BOOK["title"]}</span><span class="sub">{BOOK["subtitle"]}</span></span></a>'
@@ -171,10 +172,14 @@ def build_site(parts, chapters, prod_dir, out_dir):
 
     # ---- index: centred cover, then a simple contents list ----
     fm_list = "".join(f'<li><a href="{p["id"]}.html">{p["title"]}</a></li>' for p in parts)
-    ch_list = "".join(
-        f'<li class="ch"><a href="{c["slug"]}.html"><span class="num">{c["num"]}</span>'
-        f'<span class="t">{html.escape(c["title"])}</span><span class="q">{html.escape(c["question"])}</span></a></li>'
-        for c in chapters)
+    ch_list = ""
+    for part, chs in group_by_part(chapters):
+        if part:
+            ch_list += f'<h3 class="part">{part_label(part)}</h3>'
+        ch_list += '<ul class="chapters">' + "".join(
+            f'<li class="ch"><a href="{c["slug"]}.html"><span class="num">{c["num"]}</span>'
+            f'<span class="t">{html.escape(c["title"])}</span><span class="q">{html.escape(c["question"])}</span></a></li>'
+            for c in chs) + '</ul>'
     first = (parts[0]["id"] + ".html") if parts else "#"
     index_body = f'''
 <div class="cover">
@@ -186,7 +191,7 @@ def build_site(parts, chapters, prod_dir, out_dir):
 <div class="contents">
   <h2>Contents</h2>
   <ul class="fm">{fm_list}</ul>
-  <ul class="chapters">{ch_list}</ul>
+  {ch_list}
 </div>'''
     open(os.path.join(site, "index.html"), "w", encoding="utf-8").write(
         _page("Contents", index_body, parts, chapters, "index"))

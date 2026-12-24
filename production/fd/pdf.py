@@ -1,6 +1,6 @@
 """PDF target: one paged HTML document → WeasyPrint."""
 import html, os, sys
-from .convert import BOOK
+from .convert import BOOK, group_by_part, part_label
 
 def _cover():
     b = BOOK
@@ -31,10 +31,13 @@ def _colophon():
 def _toc(parts, chapters):
     fm = "".join(f'<li class="fm"><a href="#{p["id"]}">{p["title"]}</a></li>' for p in parts)
     ch = ""
-    for c in chapters:
-        subs = "".join(f'<li><a href="#{i}">{n}</a></li>' for i, n in c["sections"])
-        ch += (f'<li class="ch"><a href="#{c["anchor"]}"><span class="num">{c["num"]}</span>'
-               f'{html.escape(c["title"])}</a><ol>{subs}</ol></li>')
+    for part, chs in group_by_part(chapters):
+        if part:
+            ch += f'<li class="part">{part_label(part)}</li>'
+        for c in chs:
+            subs = "".join(f'<li><a href="#{i}">{n}</a></li>' for i, n in c["sections"])
+            ch += (f'<li class="ch"><a href="#{c["anchor"]}"><span class="num">{c["num"]}</span>'
+                   f'{html.escape(c["title"])}</a><ol>{subs}</ol></li>')
     return f'<div class="toc"><h1 id="contents">Contents</h1><ol>{fm}{ch}</ol></div>'
 
 
