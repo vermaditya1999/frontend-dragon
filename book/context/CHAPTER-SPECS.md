@@ -21,7 +21,7 @@ DOM/CSSOM construction, script execution, rendering, input, and the dependency g
 connecting everything. Reader finishes with a coherent mental model of what actually
 happens between entering a URL and interacting with a page.
 
-## 2. Layout, Typography, and Pixels ⬜
+## 2. Layout, Typography, and Pixels ✅
 
 Intrinsic sizing, containing blocks, formatting contexts, flexbox, grid, overflow,
 typography, replaced elements, responsive layout, paint, compositing, GPU layers, and
@@ -31,6 +31,8 @@ consumer of the pipeline (what can animate on the compositor alone, transitions,
 Web Animations model, view transitions, scroll-driven animation); their cost is
 measured in Chapter 9.
 Opening question (promised at the end of Chapter 1): *How wide is a `<div>`?*
+Detailed spec (written by the agent the same day as the chapter; not reviewed):
+`specs/02-layout-typography-and-pixels.md`. Written 2026-12-25; awaiting review.
 
 ## 3. JavaScript over Time ⬜
 
@@ -38,6 +40,9 @@ Execution contexts, identity, mutation, closures, prototypes, tasks, microtasks,
 the event loop, object lifetimes, garbage collection, memory ownership, leaks, workers, and
 why describing JavaScript as simply "single threaded" is incomplete.
 Chapter 1 promised: the full event loop and rendering-opportunity treatment lives here.
+Opening question (promised at the end of Chapter 2): *When does your code run?*
+Chapter 2 promised: what a task and a frame are, and when layout, paint, and observer
+callbacks run relative to script.
 
 ## 4. Modeling Application Behavior ⬜
 
